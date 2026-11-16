@@ -278,3 +278,117 @@ test('coordinated wave: skips a counterpart tag whose own range excludes us, tak
   assert.equal(res.status, 'ready');
   assert.match(res.reasons.join(' '), /frontend 0\.1\.18 ⇄ core 0\.1\.12/);
 });
+
+const WAVE_036_DIGESTS = {
+  'ghcr.io/acme/selfhelp-backend:0.1.36': 'sha256:backend-136',
+  'ghcr.io/acme/selfhelp-worker:0.1.36': 'sha256:worker-136',
+  'ghcr.io/acme/selfhelp-scheduler:0.1.36': 'sha256:scheduler-136',
+  'ghcr.io/acme/selfhelp-frontend:0.1.63': 'sha256:frontend-163',
+  'ghcr.io/acme/selfhelp-frontend:0.1.62': 'sha256:frontend-162',
+};
+
+function wave036Ctx(overrides = {}) {
+  return {
+    owner: 'acme',
+    registry: {
+      core: [
+        { id: 'selfhelp-core-0.1.35', version: '0.1.35', channel: 'stable', releaseUrl: 'releases/core/selfhelp-core-0.1.35.json' },
+      ],
+      frontend: [
+        { id: 'selfhelp-frontend-0.1.62', version: '0.1.62', channel: 'stable', releaseUrl: 'releases/frontend/selfhelp-frontend-0.1.62.json' },
+      ],
+      ...overrides.registry,
+    },
+    async loadRelease(url) {
+      if (url.includes('core')) {
+        return { version: '0.1.35', frontendCompatibility: { requiredFrontendRange: '>=0.1.62 <0.2.0' } };
+      }
+      return { version: '0.1.62', backendCompatibility: { requiredCoreRange: '>=0.1.35 <0.2.0' } };
+    },
+    async branchExists() {
+      return false;
+    },
+    async resolveImageDigest(image) {
+      return WAVE_036_DIGESTS[image] ?? null;
+    },
+    async fetchComponentJson(repo, ref, file) {
+      if (file === 'release-manifest.json' && repo === 'sh-selfhelp_backend') {
+        return { kind: 'core', supports: { frontend: '>=0.1.63 <0.2.0' }, minimumDirectUpgradeFrom: '0.1.0', pluginApiVersion: '0.1.0', php: '8.4' };
+      }
+      if (file === 'release-manifest.json' && repo === 'sh-selfhelp_frontend') {
+        return { kind: 'frontend', supports: { core: '>=0.1.36 <0.2.0' }, requiredApiVersion: '0.1.0' };
+      }
+      if (file === 'package-lock.json') {
+        return { packages: { 'node_modules/@selfhelp/shared': { version: '1.21.6' } } };
+      }
+      return null;
+    },
+    async listMigrationClasses() {
+      return ['Version20260501000000', 'Version20260710000000'];
+    },
+    async listTags() {
+      return [];
+    },
+    ...overrides.fns,
+  };
+}
+
+test('wave 0.1.36: core + frontend 0.1.63 tag pair is supported', async () => {
+  const ctx = wave036Ctx({
+    fns: {
+      listTags: async (repo) =>
+        repo === 'sh-selfhelp_frontend' ? ['v0.1.63', 'v0.1.62'] : ['v0.1.36', 'v0.1.35'],
+    },
+  });
+  const res = await resolveCandidate({ kind: 'core', version: '0.1.36' }, ctx);
+  assert.equal(res.status, 'ready');
+  assert.match(res.reasons.join(' '), /frontend 0\.1\.63 ⇄ core 0\.1\.36/);
+});
+
+test('wave 0.1.36: core rejects published frontend 0.1.62 below floor', async () => {
+  const ctx = wave036Ctx({
+    fns: {
+      listTags: async (repo) => (repo === 'sh-selfhelp_frontend' ? ['v0.1.62'] : ['v0.1.36']),
+    },
+  });
+  const res = await resolveCandidate({ kind: 'core', version: '0.1.36' }, ctx);
+  assert.equal(res.status, 'incompatible');
+});
+
+test('wave 0.1.36: frontend rejects core 0.1.35 below floor', async () => {
+  const ctx = wave036Ctx({
+    fns: {
+      listTags: async (repo) => (repo === 'sh-selfhelp_backend' ? ['v0.1.35'] : ['v0.1.63']),
+      fetchComponentJson: async (repo, ref, file) => {
+        if (file === 'release-manifest.json' && repo === 'sh-selfhelp_frontend') {
+          return { kind: 'frontend', supports: { core: '>=0.1.36 <0.2.0' }, requiredApiVersion: '0.1.0' };
+        }
+        if (file === 'release-manifest.json' && repo === 'sh-selfhelp_backend') {
+          return { kind: 'core', supports: { frontend: '>=0.1.62 <0.2.0' }, pluginApiVersion: '0.1.0', php: '8.4' };
+        }
+        if (file === 'package-lock.json') {
+          return { packages: { 'node_modules/@selfhelp/shared': { version: '1.21.6' } } };
+        }
+        return null;
+      },
+    },
+  });
+  const res = await resolveCandidate({ kind: 'frontend', version: '0.1.63' }, ctx);
+  assert.equal(res.status, 'incompatible');
+});
+
+test('wave 0.1.36: missing supports.core on frontend manifest errors clearly', async () => {
+  const ctx = wave036Ctx({
+    fns: {
+      fetchComponentJson: async (repo, ref, file) => {
+        if (file === 'release-manifest.json' && repo === 'sh-selfhelp_frontend') {
+          return { kind: 'frontend', supports: {}, requiredApiVersion: '0.1.0' };
+        }
+        return null;
+      },
+    },
+  });
+  const res = await resolveCandidate({ kind: 'frontend', version: '0.1.63' }, ctx);
+  assert.equal(res.status, 'error');
+  assert.match(res.reasons.join(' '), /supports\.core/);
+});
