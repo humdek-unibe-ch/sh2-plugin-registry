@@ -12,6 +12,17 @@ This file tracks the **registry content and tooling** (schemas, scripts, layout,
 trust model), not the versions of the individual plugins or platform releases it
 serves — those are versioned in their own repositories and pinned per entry.
 
+## [1.1.1] - 2026-11-18
+
+### Added
+
+- **`apiRoutes[].public` on the plugin manifest schema.** Optional boolean on
+  each route item in `plugin-manifest.schema.json`. When true, the host stores
+  the route as `api_routes.is_public` and skips permission checks. A route must
+  declare at least one permission **or** `public: true`; neither, or both, is
+  refused at install/update/sync (F09 / contract C3). Older published manifests
+  that omit the key remain valid.
+
 ## [1.1.0] - 2026-06-24
 
 ### Added

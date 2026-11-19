@@ -433,6 +433,10 @@
                         "type": "array",
                         "items": {"type": "string"},
                         "description": "Required permissions, looked up by name in `permissions`. Use this when a route needs more than one permission; otherwise prefer the `permission` shorthand."
+                    },
+                    "public": {
+                        "type": "boolean",
+                        "description": "When true, the host stores the route as `api_routes.is_public` and the security listener lets callers through without a permission check. A route must have at least one permission (`permission` / `permissions`) or `public: true`; having neither, or both, is refused at install, update and sync."
                     }
                 }
             }
