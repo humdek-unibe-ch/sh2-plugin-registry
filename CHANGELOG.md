@@ -12,6 +12,20 @@ This file tracks the **registry content and tooling** (schemas, scripts, layout,
 trust model), not the versions of the individual plugins or platform releases it
 serves — those are versioned in their own repositories and pinned per entry.
 
+## [1.1.2] - 2026-11-27
+
+### Changed
+
+- **Plugin manifest schema synced with the host for plugin API 0.2.0** (core
+  0.1.52, `@selfhelp/shared` 1.31.0). `plugin-manifest.schema.json` is again
+  byte-identical to `sh-selfhelp_backend/docs/plugins/plugin-manifest.schema.json`
+  and accepts the new host-hook keys: `styles[].resourceFields`,
+  `scheduledJobs[].resourceFields` / `label` / `actionPlannable` /
+  `configSchema` / `timeoutSeconds`, `recurringJobs`, `cacheCategories`,
+  `rateLimits`, `jsonLogicOperations`, `listens` and `settings`. All published
+  manifests still validate. The CI drift check compares against host `main`, so
+  merge the backend first.
+
 ## [1.1.1] - 2026-11-18
 
 ### Added
