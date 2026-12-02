@@ -129,6 +129,12 @@
             "version": "0.1.36",
             "channel": "stable",
             "releaseUrl": "releases/core/selfhelp-core-0.1.36.json"
+        },
+        {
+            "id": "selfhelp-core-0.1.52",
+            "version": "0.1.52",
+            "channel": "stable",
+            "releaseUrl": "releases/core/selfhelp-core-0.1.52.json"
         }
     ],
     "frontend": [

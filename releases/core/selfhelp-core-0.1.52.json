@@ -1,0 +1,58 @@
+{
+  "kind": "selfhelp-core-release",
+  "id": "selfhelp-core-0.1.52",
+  "version": "0.1.52",
+  "channel": "stable",
+  "releasedAt": "2026-12-02T05:34:33.116Z",
+  "minimumDirectUpgradeFrom": "0.1.0",
+  "pluginApiVersion": "0.2.0",
+  "backend": {
+    "image": "ghcr.io/humdek-unibe-ch/selfhelp-backend:0.1.52",
+    "digest": "sha256:3c423239f65e23905b216c98782e319c461a505bc74c981925b54b6d1060b1d2",
+    "phpVersion": "8.4"
+  },
+  "worker": {
+    "image": "ghcr.io/humdek-unibe-ch/selfhelp-worker:0.1.52",
+    "digest": "sha256:e4a97223656b93d60cfbc90120326e8889c0e5b4dd4ec1527f1f956698900dd7"
+  },
+  "scheduler": {
+    "image": "ghcr.io/humdek-unibe-ch/selfhelp-scheduler:0.1.52",
+    "digest": "sha256:54ebed040da9485fc16f8db666613321b54c6351cb2356ee2761a6c6927d19ec"
+  },
+  "frontendCompatibility": {
+    "requiredFrontendRange": ">=0.1.79 <0.2.0"
+  },
+  "database": {
+    "migrationRange": "Version20260501000000..Version20261126152042",
+    "destructive": false,
+    "requiresBackup": true,
+    "manualConfirmationRequired": false
+  },
+  "runtime": {
+    "php": {
+      "backendImagePhpVersion": "8.4"
+    },
+    "mysql": {
+      "supportedVersions": ">=8.0.0 <9.0.0",
+      "minimumRequired": "8.0.0",
+      "recommendedVersion": "8.4",
+      "recommendedImage": "mysql:8.4",
+      "majorUpgradeRequiresManualApproval": true
+    },
+    "redis": {
+      "supportedVersions": ">=7.0.0 <8.0.0",
+      "recommendedVersion": "7.2",
+      "recommendedImage": "redis:7.2"
+    },
+    "mercure": {
+      "supportedVersions": ">=0.15.0 <1.0.0",
+      "recommendedVersion": "0.18",
+      "recommendedImage": "dunglas/mercure:v0.18"
+    }
+  },
+  "security": {
+    "signature": "suuy5TpUxYnzydlGnKGMC2BQexU0VcRMlcfZ/O/we68Xq+m7BJdlNybb5xTmtvPOEfF3SX4zHvj4wqgfwCq5CA==",
+    "keyId": "prod",
+    "signedPayloadSha256": "sha256:a39db5678dacb3abdbdfe9d0570ba04d72527aa5926f25be03a2a8de9816fbc1"
+  }
+}
