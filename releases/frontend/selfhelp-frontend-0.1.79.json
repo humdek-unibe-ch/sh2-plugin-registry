@@ -1,0 +1,22 @@
+{
+  "kind": "selfhelp-frontend-release",
+  "id": "selfhelp-frontend-0.1.79",
+  "version": "0.1.79",
+  "channel": "stable",
+  "releasedAt": "2026-12-02T05:34:46.479Z",
+  "image": "ghcr.io/humdek-unibe-ch/selfhelp-frontend:0.1.79",
+  "digest": "sha256:b4f3857bdb4ed13db9e21583c83f2f95f870cb4e1c306897073110c338fcd738",
+  "builtFrom": {
+    "nextStandalone": true,
+    "sharedPackageVersion": "1.31.0"
+  },
+  "backendCompatibility": {
+    "requiredCoreRange": ">=0.1.52 <0.2.0",
+    "requiredApiVersion": "0.2.0"
+  },
+  "security": {
+    "signature": "UtuW+AKUCr6unyM5Pe1h6Z0qOAyXi+uJOxcPSCrPZaqGPhjrQI/2Q5soQbOl2O62rbMZKnVnq976lK6qQYDPAQ==",
+    "keyId": "prod",
+    "signedPayloadSha256": "sha256:6c1a327849a776c51d43616d0e2f183b7b3fca4c550a8b7eccd217744370f8e9"
+  }
+}
