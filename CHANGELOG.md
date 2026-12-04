@@ -12,6 +12,17 @@ This file tracks the **registry content and tooling** (schemas, scripts, layout,
 trust model), not the versions of the individual plugins or platform releases it
 serves — those are versioned in their own repositories and pinned per entry.
 
+## [1.1.3] - 2026-12-04
+
+### Changed
+
+- **Plugin manifest schema synced with the host for plugin API 0.4.0**
+  (`sh-selfhelp_backend` `main`, PR #76). `plugin-manifest.schema.json` is again
+  byte-identical to `sh-selfhelp_backend/docs/plugins/plugin-manifest.schema.json`
+  and accepts `security.requestHeaders` (request headers a plugin lets through
+  the host's CORS allow-list). Without it the publish of `sh2-shp-survey-js`
+  0.4.0 failed its manifest validation.
+
 ## [1.1.2] - 2026-11-27
 
 ### Changed
