@@ -1,0 +1,28 @@
+{
+  "kind": "selfhelp-plugin-release",
+  "id": "sh2-shp-survey-js",
+  "version": "0.4.0",
+  "releasedAt": "2026-12-04T10:57:43.315Z",
+  "channel": "stable",
+  "official": true,
+  "compatibility": {
+    "core": ">=0.2.0",
+    "pluginApi": ">=0.4.0 <0.5.0",
+    "mobile": ">=0.4.0",
+    "reactNative": "^0.83",
+    "expoSdk": "^55"
+  },
+  "dependencies": {
+    "plugins": []
+  },
+  "artifacts": {
+    "manifestUrl": "https://humdek-unibe-ch.github.io/sh2-plugin-registry/manifests/sh2-shp-survey-js-0.4.0.json",
+    "archiveUrl": "https://humdek-unibe-ch.github.io/sh2-plugin-registry/artifacts/sh2-shp-survey-js-0.4.0.shplugin",
+    "sha256": "sha256:5c244cb66722cbc824bd4d88e05d5d7ccea324017151a640ac210ff959239e49"
+  },
+  "security": {
+    "signature": "XSjantpwA6zF9BtTZJpz8DzDgTtOsY7Tj7cycGszePkiSqMO6yt5ILYCJ2jxWeaOYdYZhLhKoTMdHV5yDHVqCg==",
+    "keyId": "prod",
+    "signedPayloadSha256": "sha256:697dd8edf7e3712a4b535b888061432db3d743e30ef7116370c968a8f8fb695a"
+  }
+}
